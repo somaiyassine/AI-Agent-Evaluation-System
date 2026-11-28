@@ -1,4 +1,5 @@
 import sys
+import time
 from pathlib import Path
 from uuid import uuid4
 
@@ -13,6 +14,7 @@ from model import eval_model
 
 from deepeval.metrics import TaskCompletionMetric
 from deepeval.integrations.langchain import CallbackHandler
+from google.api_core.exceptions import ResourceExhausted as GoogleRateLimitError
 
 SUCCESSFUL_TASK_DESCRIPTION = """
 To be successful the agent must do the following.
@@ -34,10 +36,19 @@ would be successful as long as no refunds tickets were issued
 
 metrics = [TaskCompletionMetric(threshold=0.8,model=eval_model,task=SUCCESSFUL_TASK_DESCRIPTION,include_reason=True)]
 
-
 for golden in dataset.evals_iterator(metrics=metrics):
-    response = agent.invoke(
-        {"messages": [{"role": "user", "content": golden.input}]},
-        config={"configurable": {"thread_id": str(uuid4())},
-        "callbacks": [CallbackHandler()]}
-    )
+    for attempt in range(4):
+        try:
+            response = agent.invoke(
+                {"messages": [{"role": "user", "content": golden.input}]},
+                config={
+                    "configurable": {"thread_id": str(uuid4())},
+                    "callbacks": [CallbackHandler()],
+                },
+            )
+            break
+        except GoogleRateLimitError:
+            if attempt == 3:
+                raise
+            time.sleep(65)
+    time.sleep(4)

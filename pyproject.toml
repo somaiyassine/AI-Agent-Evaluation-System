@@ -10,9 +10,14 @@ requires-python = ">=3.13"
 dependencies = [
     "deepeval>=4.3.6",
     "dotenv>=0.9.9",
+    "google>=3.0.0",
+    "google-api-core>=2.44.0",
     "langchain>=1.5.2",
+    "langchain-google-genai>=4.5.3",
+    "langchain-groq>=1.2.1",
     "langchain-ollama>=1.2.0",
     "langchain-openai>=1.8.5",
+    "python-dotenv>=1.2.4",
 ]
 
 [project.scripts]

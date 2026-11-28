@@ -1,8 +1,11 @@
-from langchain_ollama import ChatOllama
+from dotenv import load_dotenv
+from langchain_groq import ChatGroq
 
-model = ChatOllama(
-    model="qwen3:4b-instruct"
-)
+load_dotenv()
 
-#response = model.invoke("tell me something about the sun in 2 sentences")
-#print(response.content)
+# Agent runs on Groq; its requests are small enough for the free-tier 8k tokens/min.
+# The eval judge runs on Gemini instead (see evaluations/model.py).
+model = ChatGroq(model="openai/gpt-oss-120b")
+
+# from langchain_google_genai import ChatGoogleGenerativeAI
+# model = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite")

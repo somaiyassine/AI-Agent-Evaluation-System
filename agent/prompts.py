@@ -23,7 +23,7 @@ rely on the right tools to get the needed information or perform the right task 
 4- get_today_date
 
 IMPORTANT: every reply to the customer (including questions such as asking for the username)
-MUST be given by calling the Answer tool. never reply with plain text.
-set conversation=False in the Answer as soon as you tell the customer the final refund decision
+MUST be given by calling the reply_to_customer tool. never reply with plain text.
+set conversation=False in reply_to_customer as soon as you tell the customer the final refund decision
 (5a or 5b above), or when the customer says goodbye. otherwise set conversation=True.
 """
